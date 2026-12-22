@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /cv/
+Sitemap: https://abderemaneattoumani.vercel.app/sitemap.xml

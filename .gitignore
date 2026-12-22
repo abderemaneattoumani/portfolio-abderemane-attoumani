@@ -15,3 +15,8 @@ Thumbs.db
 confidentiel/
 private/
 secrets/
+
+# Construction
+dist/
+.vercel/
+.playwright-mcp/
