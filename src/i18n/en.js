@@ -145,6 +145,11 @@ export default {
   "Jouer contre l'IA": "Play against the AI",
   "Python, réseau de neurones, données de la NASA": "Python, neural network, NASA data",
   "Une étoile orange, une planète noire qui passe devant et la courbe de lumière qui baisse en dessous.": "An orange star, a black planet passing in front of it and the light curve dropping below.",
+  "Page d'Éclaircie : Nantes sous un ciel bleu, avec le soleil en haut et la courbe de la journée à faire glisser.": "Éclaircie's page: Nantes under a blue sky, with the sun at the top and the curve of the day to slide along.",
+  "La météo sous son vrai ciel": "The weather under its real sky",
+  "On fait glisser la journée, et le ciel de la ville change : le soleil se déplace, la pluie arrive, la nuit tombe. Une phrase dit l'essentiel.": "Slide through the day and the city's sky changes: the sun moves, rain arrives, night falls. One sentence tells you what matters.",
+  "Voir le ciel de ma ville": "See my city's sky",
+  "JavaScript, WebGL, données Open-Meteo": "JavaScript, WebGL, Open-Meteo data",
   "Un trou noir dans un cahier": "A black hole in a notebook",
   "Les lignes d'un cahier se tordent autour d'un trou noir. On règle sa masse et sa rotation, et les vraies équations font le reste.": "The lines of a notebook twist around a black hole. You set its mass and spin, and the real equations do the rest.",
   "Plier la lumière": "Bend the light",
@@ -180,5 +185,5 @@ export default {
 };
 
 /* Textes identiques dans les deux langues */
-export const SAME = ['01', '02', '03', '04', '05', '06', '1/6', 'Active Directory, PowerShell, GLPI, JavaScript', 'Cisco, VLAN, pfSense, PowerShell, TypeScript, Next.js', "Python, scikit-learn, JavaScript, Linux", 'HTML, CSS, JavaScript, TypeScript, React, Next.js, Tailwind CSS, PHP, MySQL', 'Python, pandas, scikit-learn, SQL, Plotly, Streamlit', 'Linux, Windows Server, Active Directory, GPO, VMware, VirtualBox', 'Docker, Docker Compose, Grafana, Bash, Git, GitHub, Vercel', 'Cybersecurity and Cloud Fundamentals (NSE 1)', 'AI Fluency: Framework and Foundations', 'AI Fluency for Builders', 'AI Capabilities and Limitations', 'Building Effective Human-Agent Teams', "Python, scikit-learn, Random Forest, JavaScript, Kali Linux", "Python, pandas, scikit-learn, Streamlit, Plotly", 'Abdérémane Attoumani', 'Contact', 'Volume', 'Nantes Université', 'Sparklin', 'Task Flow', 'GitHub', 'LinkedIn', 'Nantes, 2026', '2020–2023', '2023–2024', '2024', '2025–2027', 'Question', 'EN', 'FR',
+export const SAME = ['01', '02', '03', '04', '05', '06', '07', '1/7', 'Active Directory, PowerShell, GLPI, JavaScript', 'Cisco, VLAN, pfSense, PowerShell, TypeScript, Next.js', "Python, scikit-learn, JavaScript, Linux", 'HTML, CSS, JavaScript, TypeScript, React, Next.js, Tailwind CSS, PHP, MySQL', 'Python, pandas, scikit-learn, SQL, Plotly, Streamlit', 'Linux, Windows Server, Active Directory, GPO, VMware, VirtualBox', 'Docker, Docker Compose, Grafana, Bash, Git, GitHub, Vercel', 'Cybersecurity and Cloud Fundamentals (NSE 1)', 'AI Fluency: Framework and Foundations', 'AI Fluency for Builders', 'AI Capabilities and Limitations', 'Building Effective Human-Agent Teams', "Python, scikit-learn, Random Forest, JavaScript, Kali Linux", "Python, pandas, scikit-learn, Streamlit, Plotly", 'Abdérémane Attoumani', 'Contact', 'Volume', 'Nantes Université', 'Sparklin', 'Task Flow', 'GitHub', 'LinkedIn', 'Nantes, 2026', '2020–2023', '2023–2024', '2024', '2025–2027', 'Question', 'EN', 'FR',
   'Python, scikit-learn, Random Forest, Kali Linux, VirtualBox', 'Python, pandas, Streamlit, Prophet', 'Linux, Windows Server, Active Directory, VMware, Docker', 'Cisco, VLAN, DHCP, DNS, pfSense', 'Python, SQL, pandas, scikit-learn, Grafana', 'HTML, CSS, JavaScript, PHP, Python, Git'];
