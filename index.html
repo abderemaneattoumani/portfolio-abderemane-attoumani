@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Abdérémane Attoumani, développement, réseaux, cybersécurité et IA</title>
+<title>Abdérémane Attoumani - Portfolio</title>
 <meta name="description" content="Étudiant en informatique à Nantes. Développement, réseaux, cybersécurité, IA et data. En recherche d'alternance pour septembre 2027.">
 <link rel="canonical" href="https://abderemaneattoumani.vercel.app/">
 <link rel="alternate" hreflang="fr" href="https://abderemaneattoumani.vercel.app/">
@@ -37,6 +37,7 @@
     <a href="#stages">Stages</a>
     <a href="#projets">Projets</a>
     <a href="#contact">Contact</a>
+    <a href="/bts.html">Dossier BTS SIO</a>
   </nav>
   <a id="lang" href="/en/" hreflang="en" lang="en" aria-label="English version">EN</a>
   <input id="volume" type="range" min="0" max="100" step="5" value="60" aria-label="Volume" hidden>
@@ -124,36 +125,44 @@
     </div>
 
     <article class="work">
-      <figure><canvas id="packets" role="img" aria-label="970 points, un par paquet testé. Un seul est orange : c'est l'unique erreur du modèle."></canvas>
-      <figcaption>Un point par paquet testé. L'orange est la seule erreur.</figcaption></figure>
+      <figure><img src="/img/detecteur.webp" loading="lazy" width="1400" height="700" alt="Page du détecteur : un cadran au centre, les paquets d'un balayage en éventail jaune et ceux d'une inondation en rouge."></figure>
       <div>
         <h3>Repérer une attaque dans le trafic</h3>
-        <p>J'ai monté un réseau virtuel, j'y ai lancé mes propres attaques et capturé 3,1 millions de paquets. Le modèle entraîné dessus s'est trompé une fois sur 970.</p>
-        <p class="tools">Python, scikit-learn, Random Forest, Kali Linux, VirtualBox</p>
-        <p class="links"><a href="https://github.com/abderemaneattoumani/ids-reseau-ia" target="_blank" rel="noopener noreferrer">Lire le code du détecteur</a></p>
+        <p>J'ai monté un réseau virtuel, j'y ai lancé mes propres attaques et capturé 3,1 millions de paquets. Ma première version s'est trompée une fois sur 970. La nouvelle lit une capture Wireshark dans le navigateur et montre quelles machines attaquent.</p>
+        <p class="tools">Python, scikit-learn, Random Forest, JavaScript, Kali Linux</p>
+        <p class="links"><a href="https://abderemaneattoumani.github.io/ids-reseau-ia/" target="_blank" rel="noopener noreferrer">Essayer le détecteur</a> <a href="https://github.com/abderemaneattoumani/ids-reseau-ia" target="_blank" rel="noopener noreferrer">Lire le code</a></p>
       </div>
     </article>
 
     <article class="work flip">
-      <figure><img src="/img/password-analyzer.webp" loading="lazy" width="1400" height="690" alt="Interface de Password Analyzer : un mot de passe est noté fort, avec ses points faibles listés à droite."></figure>
+      <figure><img src="/img/password-analyzer.webp" loading="lazy" width="1400" height="700" alt="Page de Password Analyzer : un mot de passe posé sur les rouleaux d'un cadenas, avec le temps qu'il tiendrait."></figure>
       <div>
         <h3>Juger un mot de passe</h3>
-        <p>Ma première version avait 100 % de réussite. C'était trop beau : les réponses s'étaient glissées dans les données d'entraînement. J'ai trouvé la fuite et gardé le vrai score, 67 % sur cinq niveaux, là où le hasard ferait 20 %.</p>
-        <p class="tools">Python, Gradient Boosting, pandas, 50 000 mots de passe</p>
+        <p>Une IA qui a appris sur 14 millions de mots de passe volés essaie de deviner le vôtre, sans qu'il quitte la page. Ma première version affichait 100 % de réussite, parce que les réponses s'étaient glissées dans l'entraînement. J'ai trouvé la fuite et gardé le vrai score, 67 % sur cinq niveaux.</p>
+        <p class="tools">Python, Gradient Boosting, chaînes de Markov, JavaScript</p>
         <p class="links"><a href="https://abderemaneattoumani.github.io/Password_Analyzer/" target="_blank" rel="noopener noreferrer">Tester un mot de passe</a> <a href="https://github.com/abderemaneattoumani/Password_Analyzer" target="_blank" rel="noopener noreferrer">Lire le code</a></p>
       </div>
     </article>
 
     <article class="work">
-      <figure><img src="/img/episight.webp" loading="lazy" width="1400" height="686" alt="Tableau de bord EpiSight : courbe des cas de Covid-19 en France avec les vagues repérées."></figure>
+      <figure><img src="/img/episight.webp" loading="lazy" width="1400" height="700" alt="Page d'EpiSight : la France dessinée par ses communes, plus claire là où la grippe est forte, avec la prévision à droite."></figure>
       <div>
         <h3>Voir venir une épidémie</h3>
-        <p>EpiSight rassemble trois ans de données publiques sur le Covid-19 en France, soit 38,7 millions de cas. Il retrouve seul les huit vagues et prévoit les sept jours suivants.</p>
-        <p class="tools">Python, pandas, Streamlit, Prophet</p>
+        <p>EpiSight suit la grippe, le Covid et la bronchiolite en France avec les dernières données publiées, et prévoit quatre semaines à l'avance. Son taux d'erreur est affiché. Ses archives gardent les 38,7 millions de cas de Covid et leurs huit vagues.</p>
+        <p class="tools">Python, pandas, scikit-learn, Streamlit, Plotly</p>
         <p class="links"><a href="https://episight.streamlit.app/" target="_blank" rel="noopener noreferrer">Ouvrir le tableau de bord</a> <a href="https://github.com/abderemaneattoumani/EpiSight" target="_blank" rel="noopener noreferrer">Lire le code</a></p>
       </div>
     </article>
-    <p class="also">J'ai aussi créé <a href="https://abderemaneattoumani.github.io/task_flow/" target="_blank" rel="noopener noreferrer">Task Flow</a>, un gestionnaire de tâches en JavaScript.</p>
+
+    <article class="work flip">
+      <figure><img src="/img/task-flow.webp" loading="lazy" width="1400" height="700" alt="Page de Task Flow : un calendrier du mois, avec les échéances qui approchent sur une ligne en haut."></figure>
+      <div>
+        <h3>Voir approcher ses échéances</h3>
+        <p>Task Flow est un calendrier de tâches. On écrit « oral vendredi à 14 h », il comprend le jour et l'heure. Une ligne d'horizon montre ce qui approche. Tout marche sans connexion et reste sur l'appareil.</p>
+        <p class="tools">JavaScript, PWA, hors ligne</p>
+        <p class="links"><a href="https://abderemaneattoumani.github.io/task_flow/" target="_blank" rel="noopener noreferrer">Ouvrir Task Flow</a> <a href="https://github.com/abderemaneattoumani/task_flow" target="_blank" rel="noopener noreferrer">Lire le code</a></p>
+      </div>
+    </article>
   </section>
 
   <section id="savoir" data-act="savoir" class="act">

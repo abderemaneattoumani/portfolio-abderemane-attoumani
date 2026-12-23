@@ -1,7 +1,7 @@
 /* Français -> anglais. La clé est le texte exact de la page. Un test vérifie que rien n'est oublié. */
 export default {
   // Métadonnées
-  'Abdérémane Attoumani, développement, réseaux, cybersécurité et IA': 'Abdérémane Attoumani, development, networks, cybersecurity and AI',
+  'Abdérémane Attoumani - Portfolio': 'Abdérémane Attoumani - Portfolio',
   "Étudiant en informatique à Nantes. Développement, réseaux, cybersécurité, IA et data. En recherche d'alternance pour septembre 2027.": 'Computer science student in Nantes, France. Development, networks, cybersecurity, AI and data. Looking for a work-study position from September 2027.',
   "Développement, réseaux, cybersécurité, IA et data. Un voyage à travers mes stages et mes projets.": 'Development, networks, cybersecurity, AI and data. A journey through my internships and projects.',
   // Entrée et en-tête
@@ -56,21 +56,25 @@ export default {
   "De l'autre côté, mes projets.": 'On the other side, my projects.',
   "Trois fois, j'ai appris à une machine à repérer ce que l'œil rate.": 'Three times, I taught a machine to spot what the eye misses.',
   'Attrapez le cube : il tourne en quatre dimensions.': 'Grab the cube: it turns in four dimensions.',
-  "970 points, un par paquet testé. Un seul est orange : c'est l'unique erreur du modèle.": "970 dots, one per packet tested. Only one is orange: the model's single mistake.",
-  "Un point par paquet testé. L'orange est la seule erreur.": 'One dot per packet tested. The orange one is the only mistake.',
-  'Repérer une attaque dans le trafic': 'Spotting an attack in network traffic',
-  "J'ai monté un réseau virtuel, j'y ai lancé mes propres attaques et capturé 3,1 millions de paquets. Le modèle entraîné dessus s'est trompé une fois sur 970.": 'I built a virtual network, launched my own attacks on it and captured 3.1 million packets. The model I trained on them was wrong once in 970.',
-  'Lire le code du détecteur': "Read the detector's code",
-  'Interface de Password Analyzer : un mot de passe est noté fort, avec ses points faibles listés à droite.': 'Password Analyzer interface: a password is rated strong, with its weak points listed on the right.',
-  'Juger un mot de passe': 'Judging a password',
-  "Ma première version avait 100 % de réussite. C'était trop beau : les réponses s'étaient glissées dans les données d'entraînement. J'ai trouvé la fuite et gardé le vrai score, 67 % sur cinq niveaux, là où le hasard ferait 20 %.": 'My first version was right 100% of the time. Too good to be true: the answers had slipped into the training data. I found the leak and kept the real score, 67% across five levels, where chance alone would give 20%.',
-  'Python, Gradient Boosting, pandas, 50 000 mots de passe': 'Python, Gradient Boosting, pandas, 50,000 passwords',
-  'Tester un mot de passe': 'Test a password', 'Lire le code': 'Read the code',
-  'Tableau de bord EpiSight : courbe des cas de Covid-19 en France avec les vagues repérées.': 'EpiSight dashboard: curve of Covid-19 cases in France with the waves detected.',
-  'Voir venir une épidémie': 'Seeing an epidemic coming',
-  'EpiSight rassemble trois ans de données publiques sur le Covid-19 en France, soit 38,7 millions de cas. Il retrouve seul les huit vagues et prévoit les sept jours suivants.': 'EpiSight brings together three years of public data on Covid-19 in France: 38.7 million cases. It finds the eight waves on its own and forecasts the next seven days.',
-  'Ouvrir le tableau de bord': 'Open the dashboard',
-  "J'ai aussi créé": 'I also built', ', un gestionnaire de tâches en JavaScript.': ', a task manager in JavaScript.',
+  "Page du détecteur : un cadran au centre, les paquets d'un balayage en éventail jaune et ceux d'une inondation en rouge.": "The detector's page: a dial in the centre, a port scan fanning out in yellow and a flood in red.",
+  "Repérer une attaque dans le trafic": "Spotting an attack in network traffic",
+  "J'ai monté un réseau virtuel, j'y ai lancé mes propres attaques et capturé 3,1 millions de paquets. Ma première version s'est trompée une fois sur 970. La nouvelle lit une capture Wireshark dans le navigateur et montre quelles machines attaquent.": "I built a virtual network, launched my own attacks on it and captured 3.1 million packets. My first version was wrong once in 970. The new one reads a Wireshark capture in the browser and shows which machines are attacking.",
+  "Essayer le détecteur": "Try the detector",
+  "Lire le code": "Read the code",
+  "Page de Password Analyzer : un mot de passe posé sur les rouleaux d'un cadenas, avec le temps qu'il tiendrait.": "Password Analyzer's page: a password set on the rollers of a lock, with how long it would hold.",
+  "Juger un mot de passe": "Judging a password",
+  "Une IA qui a appris sur 14 millions de mots de passe volés essaie de deviner le vôtre, sans qu'il quitte la page. Ma première version affichait 100 % de réussite, parce que les réponses s'étaient glissées dans l'entraînement. J'ai trouvé la fuite et gardé le vrai score, 67 % sur cinq niveaux.": "An AI trained on 14 million stolen passwords tries to guess yours, and it never leaves the page. My first version scored 100%, because the answers had slipped into the training data. I found the leak and kept the real score, 67% across five levels.",
+  "Python, Gradient Boosting, chaînes de Markov, JavaScript": "Python, Gradient Boosting, Markov chains, JavaScript",
+  "Tester un mot de passe": "Test a password",
+  "Page d'EpiSight : la France dessinée par ses communes, plus claire là où la grippe est forte, avec la prévision à droite.": "EpiSight's page: France drawn by its towns, brighter where flu is strong, with the forecast on the right.",
+  "Voir venir une épidémie": "Seeing an epidemic coming",
+  "EpiSight suit la grippe, le Covid et la bronchiolite en France avec les dernières données publiées, et prévoit quatre semaines à l'avance. Son taux d'erreur est affiché. Ses archives gardent les 38,7 millions de cas de Covid et leurs huit vagues.": "EpiSight tracks flu, Covid and bronchiolitis in France with the latest published data, and forecasts four weeks ahead. Its error rate is shown. Its archive keeps the 38.7 million Covid cases and their eight waves.",
+  "Ouvrir le tableau de bord": "Open the dashboard",
+  "Page de Task Flow : un calendrier du mois, avec les échéances qui approchent sur une ligne en haut.": "Task Flow's page: a month calendar, with upcoming deadlines on a line at the top.",
+  "Voir approcher ses échéances": "Watching deadlines get closer",
+  "Task Flow est un calendrier de tâches. On écrit « oral vendredi à 14 h », il comprend le jour et l'heure. Une ligne d'horizon montre ce qui approche. Tout marche sans connexion et reste sur l'appareil.": "Task Flow is a task calendar. Write “oral vendredi à 14 h” and it understands the day and time, in French. A horizon line shows what is coming up. It works offline and everything stays on your device.",
+  "JavaScript, PWA, hors ligne": "JavaScript, PWA, offline",
+  "Ouvrir Task Flow": "Open Task Flow",
   // Savoir-faire
   'Ce que je sais faire': 'What I can do',
   'Créer des sites et des outils': 'Build websites and tools',
@@ -106,7 +110,7 @@ export default {
   'Écrivez au moins 10 caractères.': 'Write at least 10 characters.',
   'Refaire le voyage depuis le début': 'Take the journey again from the start',
   'Cliquez pour refaire le voyage': 'Click to take the journey again',
-  'Dossier BTS SIO': 'Diploma portfolio (BTS SIO)',
+  'Dossier BTS SIO': 'BTS SIO portfolio',
   // Page BTS
   'Dossier BTS SIO, Abdérémane Attoumani': 'BTS SIO portfolio, Abdérémane Attoumani',
   "Réalisations professionnelles d'Abdérémane Attoumani, BTS SIO option SISR.": 'Professional work by Abdérémane Attoumani, BTS SIO, systems and networks option.',
@@ -135,5 +139,5 @@ export default {
 };
 
 /* Textes identiques dans les deux langues */
-export const SAME = ['Abdérémane Attoumani', 'Contact', 'Volume', 'Nantes Université', 'Sparklin', 'Task Flow', 'GitHub', 'LinkedIn', 'Nantes, 2026', '2020–2023', '2023–2024', '2024', '2025–2027', 'Question', 'EN', 'FR',
+export const SAME = ["Python, scikit-learn, Random Forest, JavaScript, Kali Linux", "Python, pandas, scikit-learn, Streamlit, Plotly", 'Abdérémane Attoumani', 'Contact', 'Volume', 'Nantes Université', 'Sparklin', 'Task Flow', 'GitHub', 'LinkedIn', 'Nantes, 2026', '2020–2023', '2023–2024', '2024', '2025–2027', 'Question', 'EN', 'FR',
   'Python, scikit-learn, Random Forest, Kali Linux, VirtualBox', 'Python, pandas, Streamlit, Prophet', 'Linux, Windows Server, Active Directory, VMware, Docker', 'Cisco, VLAN, DHCP, DNS, pfSense', 'Python, SQL, pandas, scikit-learn, Grafana', 'HTML, CSS, JavaScript, PHP, Python, Git'];

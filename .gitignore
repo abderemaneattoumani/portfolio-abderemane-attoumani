@@ -1,22 +1,5 @@
-# Fichiers sensibles et locaux
-.env
-.env.*
-*.log
-node_modules/
-.DS_Store
-Thumbs.db
-
-# Sauvegardes et fichiers temporaires
-*.bak
-*.tmp
-~$*
-
-# Ne jamais publier de documents internes
-confidentiel/
-private/
-secrets/
-
-# Construction
-dist/
-.vercel/
-.playwright-mcp/
+node_modules
+dist
+.env*
+.vercel
+.playwright-mcp

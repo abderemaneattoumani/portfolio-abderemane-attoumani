@@ -164,21 +164,6 @@ if (scene) {
 
 setupForm($('#form'), $('#mail'));
 
-/* ---------- 970 paquets, une erreur ---------- */
-const cv = $('#packets');
-function drawPackets() {
-  const w = cv.clientWidth, pr = Math.min(devicePixelRatio || 1, 2); if (!w) return;
-  const cols = w < 420 ? 34 : 38, s = w / cols, rows = Math.ceil(970 / cols);
-  cv.width = w * pr; cv.height = rows * s * pr; cv.style.height = `${rows * s}px`;
-  const c = cv.getContext('2d'); c.scale(pr, pr);
-  for (let i = 0; i < 970; i++) {
-    const miss = i === 590, x = (i % cols + 0.5) * s, y = ((i / cols | 0) + 0.5) * s;
-    c.fillStyle = miss ? '#c25700' : '#1b2740'; c.globalAlpha = miss ? 1 : 0.82;
-    c.beginPath(); c.arc(x, y, miss ? s * 0.46 : s * 0.24, 0, 7); c.fill();
-  }
-}
-new ResizeObserver(drawPackets).observe(cv.parentElement);
-
 /* ---------- L'ordinateur : on entre dans l'écran, on ressort à l'accueil ---------- */
 const laptop = $('#again'), portal = $('#portal');
 laptop.addEventListener('click', async () => {

@@ -92,11 +92,9 @@ article{display:grid;gap:.95rem}
 .work p{color:#25304a}
 .work figure{margin:0}
 .work img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 40px 70px -34px rgb(13 21 38/.6)}
-#packets{display:block;width:100%}
 figcaption{margin-top:1rem;color:var(--ardoise);font-size:1rem}
 .work .tools,.tools{color:var(--ardoise);font-size:1rem}
 .links{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem}.links a{color:var(--cuivre);font-weight:560;padding:.3rem 0}
-.also a{color:var(--cuivre)}
 .wide{max-width:33rem}
 dl{display:grid;gap:1.25rem}dt{font-weight:600;font-stretch:112%;font-size:1.3rem;letter-spacing:-.015em;line-height:1.25}dd{margin:0}
 .center{display:grid;justify-items:center;text-align:center;min-height:105vh;align-content:center}
@@ -163,8 +161,13 @@ footer a{padding:.3rem 0}
 @media (max-width:600px){
   header{font-size:1rem;gap:1.1rem}
   nav{position:fixed;inset:auto 0 0;justify-content:space-evenly;gap:0;padding:.3rem .5rem max(.5rem,env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 45%)}
-  nav a{padding:1.3rem .9rem .7rem}
+  nav a{padding:1.3rem .4rem .7rem;white-space:nowrap}
   .hero-in{bottom:5.6rem}.end{padding-bottom:4.5rem}
 }
 @media (max-height:640px) and (min-width:761px){h1{font-size:clamp(2.6rem,6.4vw,5rem)}}
 .calm #sound b{animation:none!important}
+@media (max-width:380px){nav a{padding-inline:.25rem}}
+.me,nav a{white-space:nowrap}
+@media (max-width:1000px),(max-aspect-ratio:17/20){nav a[href$="bts.html"]{font-size:0}nav a[href$="bts.html"]::before{content:'BTS SIO';font-size:1rem}}
+@media (min-width:601px) and (max-width:1000px){header{gap:1rem}nav{gap:1rem}#sound span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media (min-width:601px) and (max-width:720px){header,nav{gap:.6rem}nav a,nav a[href$="bts.html"]::before{font-size:.92rem}nav a[href$="bts.html"]{font-size:0}}

@@ -15,7 +15,7 @@ export function toEnglish(html) {
     .replace(/\b(alt|aria-label|title|content|placeholder)="([^"]*)"/g, (_, a, s) => `${a}="${swap(s, true)}"`)
     .replace('<html lang="fr">', '<html lang="en">')
     .replace(/(rel="canonical" href="|property="og:url" content=")(https:\/\/[^/"]+)\//g, '$1$2/en/')
-    .replace('href="/bts.html"', 'href="/en/bts.html"').replace('cv_abderemane_attoumani.pdf', 'cv_abderemane_attoumani_en.pdf').replace('class="me" href="/"', 'class="me" href="/en/"').replace('<p class="bar"><a href="/">', '<p class="bar"><a href="/en/">').replace('href="/#contact"', 'href="/en/#contact"')
+    .replaceAll('href="/bts.html"', 'href="/en/bts.html"').replace('cv_abderemane_attoumani.pdf', 'cv_abderemane_attoumani_en.pdf').replace('class="me" href="/"', 'class="me" href="/en/"').replace('<p class="bar"><a href="/">', '<p class="bar"><a href="/en/">').replace('href="/#contact"', 'href="/en/#contact"')
     .replace(/<a id="lang"[^>]*>EN<\/a>/, (m) => `<a id="lang" href="${m.includes('bts.html') ? '/bts.html' : '/'}" hreflang="fr" lang="fr" aria-label="Version française">FR</a>`);
 }
 const english = { name: 'pages-anglaises', apply: 'build', closeBundle() {
