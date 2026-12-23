@@ -178,9 +178,9 @@ export const grainVert = /* glsl */ `
 ${formsGLSL}
 attribute vec4 seed;
 attribute vec3 aNet, aNeuron;
-attribute vec4 aLattice;
+attribute vec4 aLattice, aSeal;
 uniform mat4 uTurn4; uniform mat3 uTurn; uniform vec3 uTouch;
-uniform float wRing, wNet, wTunnel, wLattice, wNeuron, wWave;
+uniform float wRing, wNet, wTunnel, wLattice, wNeuron, wWave, wSeal;
 uniform float uSize, uPxr, uAlpha, uAspect;
 uniform vec3 uNetC, uTunC;
 varying float vA, vHot;
@@ -195,7 +195,10 @@ void main(){
   vec4 q4 = uTurn4*aLattice;
   vec3 cube = q4.xyz*16.4/(3.0-q4.w) + (seed.xyz-0.5)*0.3;
   vec3 p = ring*wRing + net*wNet + tun*wTunnel + cube*wLattice + uTurn*aNeuron*wNeuron + wave*wWave;
-  float mixing = 1.0 - max(max(max(wRing,wNet),max(wTunnel,wLattice)),max(wNeuron,wWave));
+  // La médaille : elle se balance doucement, comme pendue à son ruban.
+  float sw = sin(uTime*0.55)*0.42, cs = cos(sw), sn = sin(sw);
+  p += uTurn*vec3(aSeal.x*cs + aSeal.z*sn, aSeal.y, aSeal.z*cs - aSeal.x*sn)*wSeal;
+  float mixing = 1.0 - max(max(max(wRing,wNet),max(wTunnel,wLattice)),max(max(wNeuron,wSeal),wWave));
   p += (vec3(sin(seed.w*91.0+uTime*0.4), cos(seed.x*77.0+uTime*0.3), sin(seed.y*63.0))) * mixing * 5.0;
   vec4 mv = viewMatrix*vec4(p,1.0);
   gl_Position = projectionMatrix*mv;
@@ -207,7 +210,7 @@ void main(){
   gl_PointSize = clamp(uSize*uPxr*(0.5+seed.w*seed.w*1.6)*(16.0/d), 1.0, 9.0*uPxr);
   float h = wRing > 0.02 ? hidden(p) : 1.0;
   vA = uAlpha*h*smoothstep(0.4,3.0,d)*(1.0-smoothstep(45.0,85.0,d))*(0.35+0.65*seed.w)*calm(gl_Position);
-  vHot = clamp(wNet*step(0.86,seed.z) + wRing*(1.0-smoothstep(9.0,18.0,length(p.xz)))*0.7,0.0,1.0);
+  vHot = clamp(wNet*step(0.86,seed.z) + wRing*(1.0-smoothstep(9.0,18.0,length(p.xz)))*0.7 + wSeal*aSeal.w,0.0,1.0);
 }
 `;
 export const grainFrag = /* glsl */ `

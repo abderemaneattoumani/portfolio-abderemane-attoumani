@@ -17,3 +17,4 @@ thead th{font-weight:560}tbody th{font-weight:560;vertical-align:middle}td{color
 @media (max-width:760px){.rp{grid-template-columns:1fr}.dossier h1{hyphens:none}}
 @media print{html,body{background:#fff}}
 .bar{display:flex;justify-content:space-between}
+@media (min-width:1000px){.dossier p.deux{max-width:none}.deux span{white-space:nowrap}}

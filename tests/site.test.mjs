@@ -100,7 +100,7 @@ const T = {
     for (const path of ['/', '/en/', '/bts.html', '/404.html']) await scene(path, async (p) => {
       for (const [w, h] of [[320, 568], [360, 740], [430, 932], [768, 1024], [844, 390], [1024, 768], [1374, 900], [2560, 1300]]) {
         await p.setViewportSize({ width: w, height: h }); await p.waitForTimeout(150);
-        const r = await p.evaluate(() => { const o = [...document.querySelectorAll('header a,header button,h1,h2,h3,p,input,select,textarea,li,dd')].filter((e) => !e.closest('.trap,.scroll,#gate,.fall') && !e.matches('.fall') && e.offsetWidth && (e.getBoundingClientRect().right > innerWidth + 1 || e.getBoundingClientRect().left < -1)); return [document.documentElement.scrollWidth - innerWidth, o.map((e) => e.textContent.slice(0, 30))]; });
+        const r = await p.evaluate(() => { const o = [...document.querySelectorAll('header a,header button,h1,h2,h3,p,input,select,textarea,li,dd')].filter((e) => !e.closest('.trap,.scroll,#gate,.fall,.carte[inert]') && !e.matches('.fall') && e.offsetWidth && (e.getBoundingClientRect().right > innerWidth + 1 || e.getBoundingClientRect().left < -1)); return [document.documentElement.scrollWidth - innerWidth, o.map((e) => e.textContent.slice(0, 30))]; });
         assert.ok(r[0] <= 0 && !r[1].length, `${path} ${w}px : ${JSON.stringify(r)}`);
       }
     });

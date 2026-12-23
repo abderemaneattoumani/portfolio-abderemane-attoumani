@@ -1,6 +1,7 @@
 import { defineConfig } from 'vite';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import EN from './src/i18n/en.js';
+import TEXTES from './src/i18n/en.js';
+const EN = Object.fromEntries(Object.entries(TEXTES).map(([f, e]) => [f.replace(/\s+/g, ' '), e]));
 
 const SITE = 'https://abderemaneattoumani.vercel.app';
 const vercel = JSON.parse(readFileSync('vercel.json', 'utf8'));

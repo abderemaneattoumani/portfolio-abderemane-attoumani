@@ -12,7 +12,7 @@ const nx = (x, y, z) => [NET[0] + x, NET[1] + y, NET[2] + z];
  * Le voyage. j = numéro de section + avancement dans la section.
  * 0 accueil, 1 profil, 2 stages, 3 idée, 4 horizon, 5 projets, 6 savoir-faire, 7 suite, 8 contact
  */
-const BASE = { shift: [0, 0], ring: 0, net: 0, tunnel: 0, lattice: 0, neuron: 0, wave: 0, trail: 0, disc: 1, stars: 1, light: 0, dim: 0, alpha: 0.8, shade: 0 };
+const BASE = { shift: [0, 0], ring: 0, net: 0, tunnel: 0, lattice: 0, neuron: 0, seal: 0, wave: 0, trail: 0, disc: 1, stars: 1, light: 0, dim: 0, alpha: 0.8, shade: 0 };
 const KEYS = [
   { j: 0.0, pos: [0, 1.9, 19], tgt: [0, 0, 0], shift: [0.34, 0.12], ring: 1, trail: 0.5, alpha: 0.55, shade: 0.35 },
   { j: 0.85, pos: [-6, 3.4, 16], tgt: [0, 0, 0], shift: [0.3, 0.1], ring: 1, trail: 0.6, alpha: 0.6, shade: 0.3 },
@@ -33,8 +33,8 @@ const KEYS = [
   { j: 5.5, pos: [19, 8, 15], tgt: [0, 0, 0], lattice: 1, light: 1, disc: 0, alpha: 0.2 },
   { j: 5.92, pos: [23, -5, -9], tgt: [0, 0, 0], lattice: 1, light: 1, disc: 0, alpha: 0.2 },
   { j: 6.3, pos: [7, 2, 23], tgt: [0, 0, 0], neuron: 1, light: 1, disc: 0, alpha: 0.85, shift: [0.46, 0], shade: 0.95 },
-  { j: 6.8, pos: [-5, 3, 21], tgt: [0, 0, 0], neuron: 1, light: 1, disc: 0, alpha: 0.85, shift: [0.46, 0], shade: 0.95 },
-  { j: 7.3, pos: [0, 1.6, 20], tgt: [0, 0.8, -10], wave: 1, light: 1, disc: 0, alpha: 0.95, shift: [0, -0.2] },
+  { j: 6.97, pos: [-5, 3, 21], tgt: [0, 0, 0], neuron: 1, light: 1, disc: 0, alpha: 0.85, shift: [0.46, 0], shade: 0.95 },
+  { j: 7.32, pos: [0, 1.6, 20], tgt: [0, 0.8, -10], wave: 1, light: 1, disc: 0, alpha: 0.95, shift: [0, -0.2] },
   { j: 8.0, pos: [0, 2.6, 17], tgt: [0, 0.4, -10], wave: 1, light: 1, disc: 0, alpha: 0.35, shift: [0, -0.42] },
   { j: 9.0, pos: [0, 3.2, 15], tgt: [0, 0, -10], wave: 1, light: 1, disc: 0, alpha: 0.4, shift: [0, -0.4] },
 ].map((k) => ({ ...BASE, ...k }));
@@ -94,6 +94,24 @@ function buildNeurons() {
   return { point, links };
 }
 
+/* Médaille des certifications : bord guilloché comme sur un diplôme, coche au centre, deux rubans.
+   Quatrième valeur : 1 pour les grains orange (la coche et les cinq perles, une par certification). */
+function buildSeal() {
+  const TAU = Math.PI * 2, rnd = (a = 1) => (Math.random() - 0.5) * a, C = 1.6;
+  const check = [[-1.75, 0.1], [-0.45, -1.3], [2.0, 1.55]];
+  return () => {
+    const q = Math.random(), a = Math.random() * TAU;
+    if (q < 0.4) { const k = (Math.random() * 6) | 0, r = 4.75 + 0.62 * Math.cos(a * 14 + k * TAU / 6); return [Math.cos(a) * r, Math.sin(a) * r + C, 0.32 * Math.sin(a * 14 + k * TAU / 6) + rnd(0.05), 0]; }
+    if (q < 0.56) { const r = [3.75, 3.55, 5.62][(Math.random() * 3) | 0]; return [Math.cos(a) * r, Math.sin(a) * r + C, rnd(0.12), 0]; }
+    if (q < 0.6) { const r = Math.sqrt(Math.random()) * 3.5; return [Math.cos(a) * r, Math.sin(a) * r + C, 0.25 - r * r * 0.02, 0]; }
+    if (q < 0.74) { const s = Math.random() < 0.36 ? 0 : 1, t = Math.random(), [p, n] = [check[s], check[s + 1]]; return [lerp(p[0], n[0], t) + rnd(0.34), lerp(p[1], n[1], t) + rnd(0.34) + C, 0.55 + rnd(0.4), 1]; }
+    if (q < 0.82) { const i = (Math.random() * 5) | 0, b = Math.PI / 2 + i * TAU / 5, d = sphere(0.3); return [Math.cos(b) * 6.35 + d[0], Math.sin(b) * 6.35 + d[1] + C, d[2], 1]; }
+    // Rubans : deux bandes qui ondulent, taillées en pointe.
+    const side = Math.random() < 0.5 ? -1 : 1, t = Math.random(), edge = Math.random() < 0.45, w = edge ? Math.sign(rnd()) : rnd(2), len = 6.1 - (1 - Math.abs(w)) * 1.1;
+    return [side * (1.55 + t * 1.75) + w * 0.85, C - 4.7 - t * len + side * w * 0.22, -0.5 + Math.sin(t * 5 + side) * 0.4, 0];
+  };
+}
+
 export function createScene(canvas, { calm = false } = {}) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
   renderer.autoClear = false;
@@ -118,7 +136,7 @@ export function createScene(canvas, { calm = false } = {}) {
   const cam = new THREE.PerspectiveCamera(46, 1, 0.1, 400);
   const U = {
     uTime: { value: 0 }, uSpin: { value: 0 }, uTunnel: { value: 0 }, uShade: { value: 0 }, uCam: { value: v3() },
-    wRing: { value: 1 }, wNet: { value: 0 }, wTunnel: { value: 0 }, wLattice: { value: 0 }, wNeuron: { value: 0 }, wWave: { value: 0 },
+    wRing: { value: 1 }, wNet: { value: 0 }, wTunnel: { value: 0 }, wLattice: { value: 0 }, wNeuron: { value: 0 }, wSeal: { value: 0 }, wWave: { value: 0 },
     uSize: { value: small ? 2.1 : 2.3 }, uPxr: { value: 1 }, uAlpha: { value: 1 },
     uNetC: { value: new THREE.Vector3(...NET) }, uTunC: { value: v3() },
     uTurn4: { value: new THREE.Matrix4() }, uTurn: { value: new THREE.Matrix3() }, uTouch: { value: v3() }, uAspect: holeU.uAspect,
@@ -135,6 +153,7 @@ export function createScene(canvas, { calm = false } = {}) {
   g.setAttribute('aNet', new THREE.BufferAttribute(fill(net.point), 3));
   g.setAttribute('aLattice', new THREE.BufferAttribute(fill(lattice, 4), 4));
   g.setAttribute('aNeuron', new THREE.BufferAttribute(fill(neuro.point), 3));
+  g.setAttribute('aSeal', new THREE.BufferAttribute(fill(buildSeal(), 4), 4));
   const grainMat = mat(S.grainVert, S.grainFrag);
   const grains = new THREE.Points(g, grainMat); grains.frustumCulled = false; world.add(grains);
 
@@ -181,7 +200,8 @@ export function createScene(canvas, { calm = false } = {}) {
   }
   resize();
 
-  const st = { j: 0, intro: 1, spin: 0, speed: 0, mx: 0, my: 0, light: 0 };
+  const st = { j: 0, intro: 1, spin: 0, speed: 0, mx: 0, my: 0, light: 0, seal: 0 };
+  let sealed = 0;
   let sx = 0, sy = 0, last = 0, tick = 0;
   const seen = v3(), aim = v3();
 
@@ -191,8 +211,8 @@ export function createScene(canvas, { calm = false } = {}) {
   // Rotation dans le plan (a, b) : en 4D on tourne dans un plan, pas autour d'un axe.
   const rot = (m, a, b, w) => { const e = step4.identity().elements, c = Math.cos(w), s = Math.sin(w); e[a * 5] = c; e[b * 5] = c; e[b * 4 + a] = -s; e[a * 4 + b] = s; m.premultiply(step4); };
   function handle(k, dt) {
-    const cube = k.lattice > 0.5, net3 = k.neuron > 0.5 || k.net > 0.5;
-    if (k.lattice < 0.01) spin4.identity(); if (k.neuron < 0.01 && k.net < 0.01) turn3.identity();
+    const cube = k.lattice > 0.5, net3 = k.neuron + k.seal > 0.5 || k.net > 0.5;
+    if (k.lattice < 0.01) spin4.identity(); if (k.neuron + k.seal < 0.01 && k.net < 0.01) turn3.identity();
     let ax, ay;
     if (hand.held) { ax = hand.dx; ay = hand.dy; hand.vx = lerp(hand.vx, ax / Math.max(dt, 0.008), 0.35); hand.vy = lerp(hand.vy, ay / Math.max(dt, 0.008), 0.35); }
     else { hand.vx += hand.dx * 0.9; hand.vy += hand.dy * 0.9; const f = Math.exp(-dt * 1.9); ax = hand.vx * dt; ay = hand.vy * dt; hand.vx *= f; hand.vy *= f; }
@@ -217,7 +237,11 @@ export function createScene(canvas, { calm = false } = {}) {
       if (slow > 40 && q > floor) { q = Math.max(floor, q * 0.88); slow = 0; sizeHole(); }
       if (fast > 420 && q < top) { q = Math.min(top, q * 1.1); fast = 0; sizeHole(); }
     }
-    const k = sample(st.j); handle(k, dt);
+    const k = sample(st.j);
+    // Certifications ouvertes : les neurones se rassemblent en médaille.
+    sealed = clamp(sealed + Math.sign(st.seal - sealed) * Math.min(Math.abs(st.seal - sealed), dt / 1.15));
+    k.seal = k.neuron * ease(sealed); k.neuron -= k.seal;
+    handle(k, dt);
     const portrait = W / H < 0.85;
     st.light = k.light;
     sx = lerp(sx, st.mx, 0.04); sy = lerp(sy, st.my, 0.04);
@@ -243,7 +267,7 @@ export function createScene(canvas, { calm = false } = {}) {
     st.spin += dt * st.speed * move; U.uSpin.value = st.spin;
     U.uTunnel.value += dt * (9 + st.speed * 9) * move;
     U.uCam.value.copy(c); U.uTunC.value.set(0, 0, c.z + 2);
-    U.wRing.value = k.ring; U.wNet.value = k.net; U.wTunnel.value = k.tunnel; U.wLattice.value = k.lattice; U.wNeuron.value = k.neuron; U.wWave.value = k.wave;
+    U.wRing.value = k.ring; U.wNet.value = k.net; U.wTunnel.value = k.tunnel; U.wLattice.value = k.lattice; U.wNeuron.value = k.neuron; U.wWave.value = k.wave; U.wSeal.value = k.seal;
     U.uAlpha.value = k.alpha * (portrait && k.light > 0.5 ? 0.5 : 1);
     const light = k.light > 0.5;
     const blend = light ? THREE.NormalBlending : THREE.AdditiveBlending;
@@ -278,7 +302,7 @@ export function createScene(canvas, { calm = false } = {}) {
     renderer.render(compScene, flat);
     renderer.render(world, cam);
   }
-  return { st, render, resize, get quality() { return q; }, refresh() { fresh = true; },
+  return { st, render, resize, get sealed() { return sealed; }, get quality() { return q; }, refresh() { fresh = true; },
     /* dx, dy : déplacement en fraction d'écran. x, y : position du pointeur de -1 à 1. */
     move(dx, dy, x, y) { hand.dx += dx * 4.2; hand.dy += dy * 4.2; hand.x = x; hand.y = y; hand.touch = Math.min(1, hand.touch + 0.12); },
     hold(v) { hand.held = v; if (v) hand.vx = hand.vy = 0; }, get turned() { return hand.total; } };

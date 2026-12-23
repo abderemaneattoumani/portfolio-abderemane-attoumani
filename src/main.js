@@ -5,6 +5,7 @@ import { createScene } from './scene.js';
 import { createAudio } from './audio.js';
 import { setLang, lang, t } from './i18n/index.js';
 import { setupForm } from './form.js';
+import { setupPile, setupTour } from './projets.js';
 
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -23,19 +24,29 @@ if (!scene) root.classList.add('flat');
 
 const lenis = new Lenis({ autoRaf: false, lerp: calm ? 0.25 : 0.085, wheelMultiplier: 0.9 });
 
+const pile = setupPile($('#pile'), (y) => lenis.scrollTo(y, { duration: calm ? 0.6 : 1.1 }));
+setupTour($('#tour'), $('#avant'), $('#apres'), $('#rang'));
+
 /* ---------- Le voyage ---------- */
 const sections = $$('[data-act]');
-let tops = [], vh = innerHeight;
+let tops = [], vh = innerHeight, slip = 0;
+const certifs = $('.certifs'), summary = certifs.querySelector('summary');
 function measure() {
-  vh = innerHeight;
-  tops = sections.map((s) => { const r = s.getBoundingClientRect(); return { top: r.top + scrollY, h: r.height }; });
+  vh = innerHeight; pile.layout();
+  tops = sections.map((s) => { const r = s.getBoundingClientRect(); return { top: r.top + scrollY, h: r.height, intro: s.id === 'projets' ? s.querySelector('.open').getBoundingClientRect().bottom - r.top : 0, ...(s.contains(certifs) && { extra: certifs.offsetHeight - summary.offsetHeight, pin: summary.getBoundingClientRect().bottom - r.top }) }; });
   scene?.resize();
 }
 function journey(y) {
   const m = y + vh * 0.5;
   // Au tout début, l'écran d'accueil commence à 0 et non à mi-hauteur.
   if (m < tops[0].h) return clamp(y / (tops[0].h - vh * 0.5));
-  for (let i = tops.length - 1; i >= 0; i--) if (m >= tops[i].top) return i + clamp((m - tops[i].top) / tops[i].h);
+  for (let i = tops.length - 1; i >= 0; i--) if (m >= tops[i].top) {
+    let d = m - tops[i].top, { h, intro, extra = 0, pin } = tops[i];
+    // La liste des certifications ne compte pas dans le voyage : la caméra attend pendant qu'on la lit.
+    if (extra) { const stay = Math.min(extra + vh * 0.3, tops[i].h - pin - 1); d = d < pin ? d : pin + Math.max(0, d - pin - stay) * (h - extra - pin) / (h - pin - stay); h -= extra; }
+    // Les projets : le cube garde son rythme, quelle que soit la longueur de la liste qui suit.
+    return i + (intro ? (d < intro ? 0.2 * d / intro : 0.2 + 0.8 * clamp((d - intro) / (h - intro))) : clamp(d / h));
+  }
   return 0;
 }
 const through = (i) => clamp((scrollY - tops[i].top) / Math.max(1, tops[i].h - vh));
@@ -54,26 +65,29 @@ function scrub(j) {
   const f = through(4), s = clamp((f - 0.08) / 0.5);
   fall.style.opacity = clamp((f + 0.12) / 0.12) * (1 - clamp((s - 0.72) / 0.28));
   if (!calm) { fall.style.transform = `scale(${1 - s * 0.62}, ${1 + s ** 2.2 * 9})`; fall.style.fontStretch = `${125 - s * 50}%`; }
+  if (j > 4.9 && j < 6.2) pile.scrub();
   root.classList.toggle('day', j > 4.82);
   root.style.setProperty('--trip', clamp(scrollY / (root.scrollHeight - vh)));
 }
 
-let j = 0, lastY = 0, visible = true, noted = 0;
+let j = 0, lastY = 0, lastDelta = 0, visible = true, noted = 0;
 function frame(t) {
   if (!visible) return;
   requestAnimationFrame(frame);
   lenis.raf(t);
-  const target = journey(scrollY);
-  j = target;
+  slip *= Math.exp(-Math.abs(scrollY - lastY) / 260); lastDelta = Math.abs(scrollY - lastY);
+  j = journey(scrollY) + slip;
   scrub(j);
   if (scene) {
-    const v = Math.abs(scrollY - lastY) / 16; lastY = scrollY;
+    const v = lastDelta / 16; lastY = scrollY;
     scene.st.speed += (Math.min(v, 6) - scene.st.speed) * 0.06;
-    scene.st.j = j; scene.render(t); if (t - noted > 1000) { noted = t; $('#cosmos').dataset.q = scene.quality.toFixed(2); $('#cosmos').dataset.turned = scene.turned.toFixed(2); }
+    scene.st.j = j; scene.render(t); if (t - noted > 1000) { noted = t; $('#cosmos').dataset.q = scene.quality.toFixed(2); $('#cosmos').dataset.j = j.toFixed(3); $('#cosmos').dataset.sealed = scene.sealed.toFixed(2); $('#cosmos').dataset.turned = scene.turned.toFixed(2); }
   }
   audio.follow(j);
 }
 addEventListener('pointermove', (e) => { if (scene && e.pointerType === 'mouse' && !calm) { scene.st.mx = e.clientX / innerWidth * 2 - 1; scene.st.my = 1 - e.clientY / innerHeight * 2; } });
+/* Ouvrir ou fermer la liste ne doit pas bouger la caméra : on garde l'écart, et il s'efface en défilant. */
+certifs.addEventListener('toggle', () => { if (scene) scene.st.seal = certifs.open ? 1 : 0; const was = journey(scrollY) + slip; measure(); slip = was - journey(scrollY); });
 let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(measure, 120); });
 new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(measure, 120); }).observe($('main'));
 document.addEventListener('visibilitychange', () => { audio.hush(document.hidden); const was = visible; visible = !document.hidden; if (visible && !was) requestAnimationFrame(frame); });
@@ -144,7 +158,7 @@ showLang(); showSound();
 
 /* ---------- Le cube et le réseau se manipulent ---------- */
 if (scene) {
-  const TEXT = 'a,button,input,textarea,select,label,h2,h3,p,li,dt,dd,img,figure,header,form';
+  const TEXT = '.work,.autres,a,button,input,textarea,select,label,h2,h3,p,li,dt,dd,img,figure,header,form';
   let grip = null, px = 0, py = 0;
   // Zones où la forme est visible et libre : le réseau des stages, le cube, puis les neurones.
   const right = (e) => innerWidth < 760 || e.clientX > innerWidth * 0.36;

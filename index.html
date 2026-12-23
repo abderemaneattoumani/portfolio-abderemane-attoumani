@@ -120,63 +120,134 @@
   <section id="projets" data-act="projets" class="act works" tabindex="-1">
     <div class="open">
       <h2>De l'autre côté, mes projets.</h2>
-      <p>Trois fois, j'ai appris à une machine à repérer ce que l'œil rate.</p>
+      <p>Construire un réseau, ouvrir les bons accès, surveiller et défendre.</p>
       <p class="hint">Attrapez le cube : il tourne en quatre dimensions.</p>
     </div>
 
+    <div class="pile" id="pile">
     <article class="work">
-      <figure><img src="/img/detecteur.webp" loading="lazy" width="1400" height="700" alt="Page du détecteur : un cadran au centre, les paquets d'un balayage en éventail jaune et ceux d'une inondation en rouge."></figure>
+      <figure><img src="/img/netforge.webp" loading="lazy" width="1350" height="1075" alt="Un routeur et un commutateur reliés par des câbles de couleur à six réseaux. Un paquet venu du wifi invités est bloqué."></figure>
       <div>
+        <p class="num">01</p>
+        <h3>Construire un réseau d'entreprise</h3>
+        <p>On décrit une entreprise en une phrase, et NetForge dessine son réseau. On envoie un paquet dans les câbles pour voir s'il passe ou s'il est bloqué, et par quelle règle. Ensuite, il écrit les configurations à coller dans le routeur, les commutateurs et le pare-feu.</p>
+        <p class="links"><a href="https://abderemaneattoumani.github.io/netforge/" target="_blank" rel="noopener noreferrer">Dessiner un réseau</a> <a href="https://github.com/abderemaneattoumani/netforge" target="_blank" rel="noopener noreferrer">Lire le code</a></p>
+        <p class="tools">Cisco, VLAN, pfSense, PowerShell, TypeScript, Next.js</p>
+      </div>
+    </article>
+
+    <article class="work">
+      <figure><img src="/img/arrivee.webp" loading="lazy" width="1350" height="1075" alt="La fiche d'une nouvelle salariée : six tuiles bleues allumées pour son compte, son mail, ses dossiers, ses applications, son matériel et son ticket."></figure>
+      <div>
+        <p class="num">02</p>
+        <h3>L'arrivée en un clic</h3>
+        <p>Un nouveau salarié arrive : son compte, ses droits et son ticket sont prêts. À son départ, tout se ferme, même si quelqu'un a oublié. La page montre le principe, et un module PowerShell fait le travail dans Active Directory et GLPI.</p>
+        <p class="links"><a href="https://abderemaneattoumani.github.io/arrivee-en-un-clic/" target="_blank" rel="noopener noreferrer">Préparer une arrivée</a> <a href="https://github.com/abderemaneattoumani/arrivee-en-un-clic" target="_blank" rel="noopener noreferrer">Lire le code</a></p>
+        <p class="tools">Active Directory, PowerShell, GLPI, JavaScript</p>
+      </div>
+    </article>
+
+    <article class="work">
+      <figure><img src="/img/info-trafic-grand.webp" loading="lazy" width="1350" height="1075" alt="Le serveur présenté comme une ligne de métro : quatre stations interrompues, et la cause en grand, le disque est plein."></figure>
+      <div>
+        <p class="num">03</p>
+        <h3>L'info trafic d'un serveur</h3>
+        <p>Un serveur en panne laisse des milliers de lignes de jargon. Mon IA les lit, dit quelle station est fermée, pourquoi, et comment rouvrir la ligne.</p>
+        <p class="links"><a href="https://abderemaneattoumani.github.io/info-trafic-serveur/" target="_blank" rel="noopener noreferrer">Lire un journal</a> <a href="https://github.com/abderemaneattoumani/info-trafic-serveur" target="_blank" rel="noopener noreferrer">Lire le code</a></p>
+        <p class="tools">Python, scikit-learn, JavaScript, Linux</p>
+      </div>
+    </article>
+
+    <article class="work">
+      <figure><img src="/img/detecteur.webp" loading="lazy" width="1350" height="1075" alt="Page du détecteur : un cadran au centre, les paquets d'un balayage en éventail jaune et ceux d'une inondation en rouge."></figure>
+      <div>
+        <p class="num">04</p>
         <h3>Repérer une attaque dans le trafic</h3>
         <p>J'ai monté un réseau virtuel, j'y ai lancé mes propres attaques et capturé 3,1 millions de paquets. Ma première version s'est trompée une fois sur 970. La nouvelle lit une capture Wireshark dans le navigateur et montre quelles machines attaquent.</p>
-        <p class="tools">Python, scikit-learn, Random Forest, JavaScript, Kali Linux</p>
         <p class="links"><a href="https://abderemaneattoumani.github.io/ids-reseau-ia/" target="_blank" rel="noopener noreferrer">Essayer le détecteur</a> <a href="https://github.com/abderemaneattoumani/ids-reseau-ia" target="_blank" rel="noopener noreferrer">Lire le code</a></p>
+        <p class="tools">Python, scikit-learn, Random Forest, JavaScript, Kali Linux</p>
       </div>
     </article>
+    </div>
 
-    <article class="work flip">
-      <figure><img src="/img/password-analyzer.webp" loading="lazy" width="1400" height="700" alt="Page de Password Analyzer : un mot de passe posé sur les rouleaux d'un cadenas, avec le temps qu'il tiendrait."></figure>
-      <div>
-        <h3>Juger un mot de passe</h3>
-        <p>Une IA qui a appris sur 14 millions de mots de passe volés essaie de deviner le vôtre, sans qu'il quitte la page. Ma première version affichait 100 % de réussite, parce que les réponses s'étaient glissées dans l'entraînement. J'ai trouvé la fuite et gardé le vrai score, 67 % sur cinq niveaux.</p>
-        <p class="tools">Python, Gradient Boosting, chaînes de Markov, JavaScript</p>
-        <p class="links"><a href="https://abderemaneattoumani.github.io/Password_Analyzer/" target="_blank" rel="noopener noreferrer">Tester un mot de passe</a> <a href="https://github.com/abderemaneattoumani/Password_Analyzer" target="_blank" rel="noopener noreferrer">Lire le code</a></p>
+    <div class="autres">
+      <h2>Mes autres projets</h2>
+      <ul class="tour" id="tour" tabindex="0" aria-label="Autres projets, à faire glisser">
+        <li class="carte">
+          <img src="/img/password-petit.webp" loading="lazy" width="1200" height="675" draggable="false" alt="Page de Password Analyzer : un mot de passe posé sur les rouleaux d'un cadenas, avec le temps qu'il tiendrait.">
+          <div class="tete"><p class="num">01</p><h3>Juger un mot de passe</h3></div>
+          <p>Une IA qui a appris sur 14 millions de mots de passe volés essaie de deviner le vôtre, sans qu'il quitte la page. Son vrai score : 67 % sur cinq niveaux.</p>
+          <p class="links"><a href="https://abderemaneattoumani.github.io/Password_Analyzer/" target="_blank" rel="noopener noreferrer">Tester un mot de passe</a> <a href="https://github.com/abderemaneattoumani/Password_Analyzer" target="_blank" rel="noopener noreferrer">Lire le code</a></p>
+          <p class="tools">Python, Gradient Boosting, chaînes de Markov, JavaScript</p>
+        </li>
+        <li class="carte">
+          <img src="/img/episight-petit.webp" loading="lazy" width="1200" height="675" draggable="false" alt="Page d'EpiSight : la France dessinée par ses communes, plus claire là où la grippe est forte, avec la prévision à droite.">
+          <div class="tete"><p class="num">02</p><h3>Voir venir une épidémie</h3></div>
+          <p>EpiSight suit la grippe, le Covid et la bronchiolite en France, et prévoit quatre semaines à l'avance. Son taux d'erreur est affiché.</p>
+          <p class="links"><a href="https://episight.streamlit.app/" target="_blank" rel="noopener noreferrer">Ouvrir le tableau de bord</a> <a href="https://github.com/abderemaneattoumani/EpiSight" target="_blank" rel="noopener noreferrer">Lire le code</a></p>
+          <p class="tools">Python, pandas, scikit-learn, Streamlit, Plotly</p>
+        </li>
+        <li class="carte">
+          <img src="/img/generateur.webp" loading="lazy" width="1200" height="675" draggable="false" alt="Page du générateur : un mot de passe de seize caractères sur fond bleu, avec ses réglages à droite.">
+          <div class="tete"><p class="num">03</p><h3>Un générateur de mots de passe</h3></div>
+          <p>Mot de passe, phrase ou code : tout est tiré au sort sur l'appareil. La couleur de la page dit combien de temps le résultat tiendrait.</p>
+          <p class="links"><a href="https://abderemaneattoumani.github.io/PasswordGenerator/" target="_blank" rel="noopener noreferrer">Créer un mot de passe</a> <a href="https://github.com/abderemaneattoumani/PasswordGenerator" target="_blank" rel="noopener noreferrer">Lire le code</a></p>
+          <p class="tools">JavaScript, cryptographie du navigateur, hors ligne</p>
+        </li>
+        <li class="carte">
+          <img src="/img/task-petit.webp" loading="lazy" width="1200" height="675" draggable="false" alt="Page de Task Flow : un calendrier du mois, avec les échéances qui approchent sur une ligne en haut.">
+          <div class="tete"><p class="num">04</p><h3>Voir approcher ses échéances</h3></div>
+          <p>On écrit « oral vendredi à 14 h », il comprend le jour et l'heure. Une ligne d'horizon montre ce qui approche, même sans connexion.</p>
+          <p class="links"><a href="https://abderemaneattoumani.github.io/task_flow/" target="_blank" rel="noopener noreferrer">Ouvrir Task Flow</a> <a href="https://github.com/abderemaneattoumani/task_flow" target="_blank" rel="noopener noreferrer">Lire le code</a></p>
+          <p class="tools">JavaScript, PWA, hors ligne</p>
+        </li>
+        <li class="carte">
+          <img src="/img/exoplanetes.webp" loading="lazy" width="1200" height="675" draggable="false" alt="Une étoile orange, une planète noire qui passe devant et la courbe de lumière qui baisse en dessous.">
+          <div class="tete"><p class="num">05</p><h3>Le chasseur d'exoplanètes</h3></div>
+          <p>Quand une planète passe devant son étoile, la lumière baisse un peu. Mon IA a appris à la repérer dans les mesures de la NASA. Saurez-vous la battre ?</p>
+          <p class="links"><a href="https://abderemaneattoumani.github.io/chasseur-exoplanetes/" target="_blank" rel="noopener noreferrer">Jouer contre l'IA</a> <a href="https://github.com/abderemaneattoumani/chasseur-exoplanetes" target="_blank" rel="noopener noreferrer">Lire le code</a></p>
+          <p class="tools">Python, réseau de neurones, données de la NASA</p>
+        </li>
+        <li class="carte">
+          <img src="/img/trou-noir.webp" loading="lazy" width="1200" height="675" draggable="false" alt="Un trou noir entouré d'un anneau orange, posé sur une page de cahier dont les lignes se courbent.">
+          <div class="tete"><p class="num">06</p><h3>Un trou noir dans un cahier</h3></div>
+          <p>Les lignes d'un cahier se tordent autour d'un trou noir. On règle sa masse et sa rotation, et les vraies équations font le reste.</p>
+          <p class="links"><a href="https://abderemaneattoumani.github.io/trou-noir/" target="_blank" rel="noopener noreferrer">Plier la lumière</a> <a href="https://github.com/abderemaneattoumani/trou-noir" target="_blank" rel="noopener noreferrer">Lire le code</a></p>
+          <p class="tools">JavaScript, WebGL, relativité générale</p>
+        </li>
+      </ul>
+      <div class="pas" hidden>
+        <button id="avant" type="button" aria-label="Projet précédent"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
+        <span id="rang" aria-live="polite">1/6</span>
+        <button id="apres" type="button" aria-label="Projet suivant"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button>
       </div>
-    </article>
-
-    <article class="work">
-      <figure><img src="/img/episight.webp" loading="lazy" width="1400" height="700" alt="Page d'EpiSight : la France dessinée par ses communes, plus claire là où la grippe est forte, avec la prévision à droite."></figure>
-      <div>
-        <h3>Voir venir une épidémie</h3>
-        <p>EpiSight suit la grippe, le Covid et la bronchiolite en France avec les dernières données publiées, et prévoit quatre semaines à l'avance. Son taux d'erreur est affiché. Ses archives gardent les 38,7 millions de cas de Covid et leurs huit vagues.</p>
-        <p class="tools">Python, pandas, scikit-learn, Streamlit, Plotly</p>
-        <p class="links"><a href="https://episight.streamlit.app/" target="_blank" rel="noopener noreferrer">Ouvrir le tableau de bord</a> <a href="https://github.com/abderemaneattoumani/EpiSight" target="_blank" rel="noopener noreferrer">Lire le code</a></p>
-      </div>
-    </article>
-
-    <article class="work flip">
-      <figure><img src="/img/task-flow.webp" loading="lazy" width="1400" height="700" alt="Page de Task Flow : un calendrier du mois, avec les échéances qui approchent sur une ligne en haut."></figure>
-      <div>
-        <h3>Voir approcher ses échéances</h3>
-        <p>Task Flow est un calendrier de tâches. On écrit « oral vendredi à 14 h », il comprend le jour et l'heure. Une ligne d'horizon montre ce qui approche. Tout marche sans connexion et reste sur l'appareil.</p>
-        <p class="tools">JavaScript, PWA, hors ligne</p>
-        <p class="links"><a href="https://abderemaneattoumani.github.io/task_flow/" target="_blank" rel="noopener noreferrer">Ouvrir Task Flow</a> <a href="https://github.com/abderemaneattoumani/task_flow" target="_blank" rel="noopener noreferrer">Lire le code</a></p>
-      </div>
-    </article>
+    </div>
   </section>
 
   <section id="savoir" data-act="savoir" class="act">
     <div class="col wide">
       <h2>Ce que je sais faire</h2>
       <dl>
-        <div><dt>Créer des sites et des outils</dt><dd>HTML, CSS, JavaScript, PHP, Python, Git</dd></div>
-        <div><dt>Faire tourner des serveurs</dt><dd>Linux, Windows Server, Active Directory, VMware, Docker</dd></div>
-        <div><dt>Relier des machines</dt><dd>Cisco, VLAN, DHCP, DNS, pfSense</dd></div>
-        <div><dt>Protéger un réseau</dt><dd>Nmap, Wireshark, Kali Linux, durcissement</dd></div>
-        <div><dt>Faire parler les données</dt><dd>Python, SQL, pandas, scikit-learn, Grafana</dd></div>
-        <div><dt>Aider les utilisateurs</dt><dd>Support de niveau 1 et 2, GLPI, documentation</dd></div>
+        <div><dt>Créer des sites et des applications</dt><dd>HTML, CSS, JavaScript, TypeScript, React, Next.js, Tailwind CSS, PHP, MySQL</dd></div>
+        <div><dt>Travailler les données et l'IA</dt><dd>Python, pandas, scikit-learn, SQL, Plotly, Streamlit</dd></div>
+        <div><dt>Administrer des serveurs</dt><dd>Linux, Windows Server, Active Directory, GPO, VMware, VirtualBox</dd></div>
+        <div><dt>Déployer, surveiller, automatiser</dt><dd>Docker, Docker Compose, Grafana, Bash, Git, GitHub, Vercel</dd></div>
+        <div><dt>Relier des machines</dt><dd>TCP/IP, Cisco, routage, VLAN, DHCP, DNS, pfSense</dd></div>
+        <div><dt>Protéger un réseau</dt><dd>Nmap, Wireshark, Kali Linux, durcissement, gestion des secrets</dd></div>
+        <div><dt>Aider les utilisateurs</dt><dd>Support de niveau 1 et 2, GLPI, postes Windows, documentation</dd></div>
       </dl>
-      <p class="tools">Certifié Fortinet NSE 1 et Anthropic AI Fluency. Je parle français, anglais (B2) et un peu espagnol (A2).</p>
+      <p class="tools deux"><span>Certifié Fortinet NSE 1 en cybersécurité et Anthropic AI Fluency en IA.</span> <span>Je parle français, anglais (B2) et un peu espagnol (A2).</span></p>
+      <details class="certifs">
+        <summary>Voir mes cinq certifications</summary>
+        <ul>
+          <li><strong>Cybersecurity and Cloud Fundamentals (NSE 1)</strong> <span>Fortinet, septembre 2026</span></li>
+          <li><strong>AI Fluency: Framework and Foundations</strong> <span>Anthropic, septembre 2026</span></li>
+          <li><strong>AI Fluency for Builders</strong> <span>Anthropic, septembre 2026</span></li>
+          <li><strong>AI Capabilities and Limitations</strong> <span>Anthropic, septembre 2026</span></li>
+          <li><strong>Building Effective Human-Agent Teams</strong> <span>Anthropic, septembre 2026</span></li>
+        </ul>
+        <p><a href="https://www.linkedin.com/in/abd%C3%A9r%C3%A9mane-attoumani/details/certifications/" target="_blank" rel="noopener noreferrer">Les vérifier sur LinkedIn</a></p>
+      </details>
     </div>
   </section>
 
